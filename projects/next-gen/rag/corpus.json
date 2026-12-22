@@ -1,0 +1,27 @@
+[
+  {
+    "id": "KB-001",
+    "title": "Release rollback review",
+    "text": "If a release fails, capture the deployment identifier, review health checks, compare the last approved artifact, and request change-owner approval before rollback. Validate application health after approved rollback."
+  },
+  {
+    "id": "KB-002",
+    "title": "Azure private endpoint troubleshooting",
+    "text": "For private endpoint DNS failures, review name resolution from an authorized virtual network, Private DNS zone links and the expected private address. Validate identity and network access separately."
+  },
+  {
+    "id": "KB-003",
+    "title": "Security scanning policy",
+    "text": "If vulnerability scanning detects high or critical findings, quarantine the release artifact from promotion, document affected components, require remediation or a time-limited risk-owner exception, and repeat validation."
+  },
+  {
+    "id": "KB-004",
+    "title": "Production incident severity",
+    "text": "Classify impact using service availability, customer scope and duration. Record incident owner, timestamps and verified observations. Escalate according to the approved incident response policy."
+  },
+  {
+    "id": "KB-005",
+    "title": "Backup restore testing",
+    "text": "Restore testing requires a dedicated sandbox, a verified recovery point, documented recovery time and recovery point objectives, acceptance checks, and a recorded test result."
+  }
+]
