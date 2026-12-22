@@ -1,23 +1,21 @@
-FROM python:3.12-slim
+FROM python:3.12-alpine
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-RUN groupadd --system --gid 10001 appgroup \
-    && useradd --system --uid 10001 --gid appgroup --create-home appuser
+# Refresh Alpine security packages and use an unprivileged runtime identity.
+RUN apk upgrade --no-cache \
+    && addgroup -S -g 10001 appgroup \
+    && adduser -S -D -H -u 10001 -G appgroup appuser
 
-COPY requirements.txt .
-RUN python -m pip install --no-cache-dir --disable-pip-version-check -r requirements.txt \
-    && rm -rf /root/.cache/pip
+COPY requirements-runtime.txt .
+RUN python -m pip install --no-cache-dir --disable-pip-version-check -r requirements-runtime.txt
 
-COPY app.py .
-
-RUN chown -R appuser:appgroup /app
+COPY --chown=10001:10001 app.py .
 
 EXPOSE 8080
-
 USER 10001:10001
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \

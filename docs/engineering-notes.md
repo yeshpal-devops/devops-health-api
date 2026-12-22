@@ -14,7 +14,7 @@ No production endpoint, real customers, or cloud credentials are configured.
 
 ## Verification and failure behavior
 
-A scan failure blocks CI; inspect the findings and update the affected dependencies or base image.
+The initial Debian-based run reported 53 high-severity OS findings. This revision uses an updated Alpine base and separates runtime dependencies from test dependencies. The same strict scan remains enabled; confirm the replacement image with the latest CI run. A scan failure blocks CI; inspect the findings and update the affected dependencies or base image.
 
 Review the README and CI results for reproducible commands. Do not present a passing static or mock test as evidence of production deployment or live control effectiveness.
 

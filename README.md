@@ -53,6 +53,7 @@ graph LR
 ├── app.py
 ├── test_app.py
 ├── requirements.txt
+├── requirements-runtime.txt
 ├── Dockerfile
 ├── docker-compose.yml
 ├── .dockerignore
@@ -98,7 +99,7 @@ The API listens on port `8080`.
 
 ## 🧪 Testing
 
-The proposed [CI workflow](.github/workflows/ci.yml) runs pytest, builds the local Docker image, scans its image archive with Trivy and runs a local health check. High or critical findings fail the security step; a passing workflow does not prove the image is vulnerability-free. No image is pushed and no cloud deployment is triggered. Container port publication defaults to loopback.
+The proposed [CI workflow](.github/workflows/ci.yml) runs pytest, builds the local Docker image, scans its image archive with Trivy and runs a local health check. The runtime uses an Alpine-based Python image with distribution updates and no test-only dependencies. High or critical findings fail the security step; a passing workflow does not prove the image is vulnerability-free. No image is pushed and no cloud deployment is triggered. Container port publication defaults to loopback.
 
 ```bash
 python -m pytest -q
