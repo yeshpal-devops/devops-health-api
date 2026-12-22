@@ -1,0 +1,38 @@
+[
+  {
+    "id": "E-001",
+    "principal": "synthetic-operator-a",
+    "timestamp": "2026-12-22T08:01:00Z",
+    "signal": "failed_signin"
+  },
+  {
+    "id": "E-002",
+    "principal": "synthetic-operator-a",
+    "timestamp": "2026-12-22T08:03:00Z",
+    "signal": "failed_signin"
+  },
+  {
+    "id": "E-003",
+    "principal": "synthetic-operator-a",
+    "timestamp": "2026-12-22T08:04:00Z",
+    "signal": "failed_signin"
+  },
+  {
+    "id": "E-004",
+    "principal": "synthetic-operator-a",
+    "timestamp": "2026-12-22T08:08:00Z",
+    "signal": "policy_change"
+  },
+  {
+    "id": "E-005",
+    "principal": "synthetic-operator-a",
+    "timestamp": "2026-12-22T08:10:00Z",
+    "signal": "storage_access"
+  },
+  {
+    "id": "E-006",
+    "principal": "synthetic-operator-b",
+    "timestamp": "2026-12-22T08:10:00Z",
+    "signal": "storage_access"
+  }
+]
