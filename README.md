@@ -31,6 +31,10 @@ It demonstrates:
 
 ## 🏗️ Architecture
 
+![Containerized Health API — reference architecture](docs/engineering-architecture.svg)
+
+[Engineering design notes](docs/engineering-notes.md) · [Repository files](https://github.com/yeshpal-devops/devops-health-api)
+
 ```mermaid
 graph LR
     A[Developer] --> B[Source Code]
@@ -49,6 +53,7 @@ graph LR
 ├── app.py
 ├── test_app.py
 ├── requirements.txt
+├── requirements-runtime.txt
 ├── Dockerfile
 ├── docker-compose.yml
 ├── .dockerignore
@@ -93,6 +98,8 @@ docker compose down
 The API listens on port `8080`.
 
 ## 🧪 Testing
+
+The proposed [CI workflow](.github/workflows/ci.yml) runs pytest, builds the local Docker image, scans its image archive with Trivy and runs a local health check. The runtime uses an Alpine-based Python image with distribution updates and no test-only dependencies. High or critical findings fail the security step; a passing workflow does not prove the image is vulnerability-free. No image is pushed and no cloud deployment is triggered. Container port publication defaults to loopback.
 
 ```bash
 python -m pytest -q
@@ -165,7 +172,7 @@ The cloud deployment layer can later be implemented with Terraform and passwordl
 
 ## 💼 Skills Demonstrated
 
-**Python · Flask · Docker · Docker Compose · Linux · Git · GitHub · Testing · Container Security · Trivy · CI/CD Concepts · Health Checks · Runtime Hardening**
+**Python · Flask · Docker · Docker Compose · Linux · Git · GitHub · Testing · Container Security · Trivy · CI validation · Health Checks · Runtime Hardening**
 
 ## 🛣️ Roadmap
 
