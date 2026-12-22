@@ -1,17 +1,33 @@
-name: CI
-
+name: Build, test and scan
 on:
+  push:
+  pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  placeholder:
-    name: Manual CI Placeholder
+  validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Repository check
-        run: echo "CI is intentionally manual for this portfolio repository."
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies and test
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q
+      - name: Build image
+        run: docker compose build
+      - name: Scan image archive (high and critical)
+        run: |
+          docker save devops-health-api:local -o "$RUNNER_TEMP/health-api.tar"
+          docker run --rm -v "$RUNNER_TEMP:/scan:ro" aquasec/trivy:0.77.0 image --input /scan/health-api.tar --severity HIGH,CRITICAL --exit-code 1 --scanners vuln --timeout 5m
+      - name: Verify local container runtime
+        run: |
+          docker compose up -d --wait --wait-timeout 90
+          curl --fail --silent --show-error http://127.0.0.1:8080/health
+      - name: Clean up runner containers
+        if: always()
+        run: docker compose down --remove-orphans
